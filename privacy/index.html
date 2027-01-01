@@ -13,14 +13,18 @@
 @media (prefers-color-scheme:dark){:root{--bg:#1B1411;--surface:#271D18;--sunken:#140E0C;--ink:#F4EBDC;--sec:#BBAA98;--ter:#A19080;--link:#E5A458;--line:#3A2D25;--focus:#5BAE9B;}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
-[lang=en]{line-height:1.6}
+[lang=en],[lang=ko]{line-height:1.6}
+section[lang=ja],.lang button[lang=ja]{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,"Segoe UI",Roboto,sans-serif}
+section[lang=ko],.lang button[lang=ko]{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif}
+section[lang=ja]{line-break:strict}
+section[lang=ko]{word-break:keep-all}
 .wrap{max-width:680px;margin:0 auto;padding:24px 20px 64px}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}
 .home{display:block;color:var(--ink);border-radius:8px}
 .lockup{display:block;height:40px;width:auto}
 .lang{display:flex;background:var(--sunken);border-radius:12px;padding:2px}
 .lang[hidden]{display:none}
-.lang button{min-width:72px;min-height:44px;border:0;border-radius:10px;background:none;color:var(--sec);font:inherit;font-size:15px;line-height:1.3;padding:0 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lang button{min-width:64px;min-height:44px;border:0;border-radius:10px;background:none;color:var(--sec);font:inherit;font-size:15px;line-height:1.3;padding:0 8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lang button[aria-pressed=true]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
 a{color:var(--link)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -31,7 +35,7 @@ ul{margin:0 0 14px;padding-left:24px}
 li{margin:0 0 6px}
 section+section{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
 html[data-show] section+section{margin-top:0;padding-top:0;border-top:0}
-html[data-show=zh] [data-lang=en],html[data-show=en] [data-lang=zh]{display:none}
+html[data-show=zh] [data-lang]:not([data-lang=zh]),html[data-show=en] [data-lang]:not([data-lang=en]),html[data-show=ja] [data-lang]:not([data-lang=ja]),html[data-show=ko] [data-lang]:not([data-lang=ko]){display:none}
 .rows{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .rows li{margin:0}
 .rows li+li{border-top:1px solid var(--line)}
@@ -83,7 +87,7 @@ html[data-show=zh] [data-lang=en],html[data-show=en] [data-lang=zh]{display:none
   <path fill="currentColor" fill-rule="nonzero" data-ch="o" d="M1281 190A50 50 0 0 1 1181 190A50 50 0 0 1 1281 190ZM1258 190A27 27 0 0 0 1204 190A27 27 0 0 0 1258 190ZM1258 190.01L1258 190A11.5 11.5 0 0 1 1281 190L1281 190.01A11.5 11.5 0 0 1 1258 190.01Z"/>
   <path fill="currentColor" fill-rule="nonzero" data-ch="g" d="M1396 190A50 50 0 0 1 1296 190A50 50 0 0 1 1396 190ZM1373 190A27 27 0 0 0 1319 190A27 27 0 0 0 1373 190ZM1396 151.5L1396 250.5A11.5 11.5 0 0 1 1373 250.5L1373 151.5A11.5 11.5 0 0 1 1396 151.5ZM1396 250.5A45.5 45.5 0 0 1 1350.5 296A11.5 11.5 0 0 1 1350.5 273A22.5 22.5 0 0 0 1373 250.5A11.5 11.5 0 0 1 1396 250.5ZM1350.5 296L1327.5 296A11.5 11.5 0 0 1 1327.5 273L1350.5 273A11.5 11.5 0 0 1 1350.5 296Z"/>
 </svg></a>
-<div class="lang" role="group" aria-label="語言 Language" hidden><button type="button" data-set="zh" lang="zh-Hant" aria-pressed="false">中文</button><button type="button" data-set="en" lang="en" aria-pressed="false">English</button></div>
+<div class="lang" role="group" aria-label="語言 Language" hidden><button type="button" data-set="zh" lang="zh-Hant" aria-pressed="false">中文</button><button type="button" data-set="en" lang="en" aria-pressed="false">English</button><button type="button" data-set="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-set="ko" lang="ko" aria-pressed="false">한국어</button></div>
 </header>
 <main>
 <section data-lang="zh" lang="zh-Hant">
@@ -162,19 +166,95 @@ html[data-show=zh] [data-lang=en],html[data-show=en] [data-lang=zh]{display:none
 <p>Questions? Use “Send Feedback or Report a Bug” in the App’s Settings, or the support link on our App Store page.</p>
 <p class="foot"><a href="../" data-carry="../">Support</a></p>
 </section>
+<section data-lang="ja" lang="ja">
+<h1>プライバシーポリシー</h1>
+<p><strong>発効日：2027年1月1日</strong></p>
+<p>Barista Log（以下「本App」）は、利用者のプライバシーを尊重します。簡潔に言うと、<strong>本Appは利用者のデータを一切収集せず、送信や共有も行いません。</strong> 私たちが受け取るのは、利用者が自分で記入して送信したフィードバックフォームの内容のみです（「不具合の報告・ご意見の送信」を参照）。</p>
+<h2>データは一切収集しません</h2>
+<ul>
+<li>本Appにはアカウントがなく、ログインは不要です。</li>
+<li>本App自体はインターネットに接続せず、私たちや第三者にデータを一切送信しません。</li>
+<li>本Appでは、広告、トラッキング、分析ツール、サードパーティ製のソフトウェア開発キット（SDK）を一切使用しません。</li>
+<li>本Appは、利用者の位置情報、カメラ、写真、連絡先、マイク、ヘルスケアデータにアクセスしません。</li>
+<li>レシピカードを「写真」に保存する際、本Appが行うのはその画像の追加だけで、ほかの写真は読み取りません。</li>
+</ul>
+<h2>データはこのデバイスのみに保存</h2>
+<p>本Appで作成したレシピ、抽出記録、評価、テイスティングノート、設定は、このデバイス（iPhoneまたはiPad）にのみ保存されます。私たちはこれらのデータを閲覧、取得、復元できません。</p>
+<ul>
+<li>iCloudバックアップまたはコンピュータへのバックアップを利用している場合、Appleのバックアップの仕組みにより、これらのデータがデバイスのバックアップに含まれることがあります。バックアップはApple Accountの設定に従ってAppleが管理し、私たちはアクセスできません。</li>
+<li>本Appを削除すると、デバイスにあるこれらのデータも削除されます。個別のレシピや抽出記録は、本App内でいつでも削除できます。</li>
+</ul>
+<h2>通知</h2>
+<p>通知を許可した場合、本Appは抽出中に<strong>ローカル通知</strong>を設定し、ステップの切り替え時と抽出完了時にお知らせします。通知はこのデバイス上で生成され、サーバーを経由しません。本Appの「設定」またはシステムの「設定」Appから、いつでも通知をオフにできます。</p>
+<h2>子ども</h2>
+<p>本Appは、子どもを含め、誰からもデータを収集しません。</p>
+<h2>外部リンク</h2>
+<p>本App内の「プライバシーポリシー」の末尾にあるURL、または「不具合の報告・ご意見の送信」を利用者がタップした場合にのみ、リンク先がシステムのブラウザで開きます。本ポリシーのウェブページとサポートページはGitHubで公開されており、これらのページを開くと、GitHubが自社のプライバシーポリシーに従って、IPアドレスなどの接続データを取り扱います。</p>
+<h2>不具合の報告・ご意見の送信</h2>
+<ul>
+<li>「不具合の報告・ご意見の送信」をタップすると、システムのブラウザでGoogleフォームが開きます。フォームはGoogleが提供しており、Googleは自社のプライバシーポリシーに従って、利用者の接続データを取り扱います。</li>
+<li>問題の調査のため、フォームを開くURLにはAppのバージョンが含まれます。フォームを送信する前でも、ページを開いた時点でGoogleにバージョンが伝わります。URLには、レシピ、抽出記録、利用者を特定できるデータは一切含まれません。</li>
+<li>私たちが記入内容を受け取るのは、利用者がフォームを送信した後に限られます。メールアドレスの入力は任意です。</li>
+<li>記入内容は、利用者への回答と本Appの改善にのみ使用し、第三者には提供しません。記入内容は最長1年間保管し、その後削除します。</li>
+<li>早めの削除を希望する場合は、該当する送信内容を特定できるよう、最初に送信したおおよその日時と内容を記入し、フォームをもう一度送信してください。</li>
+</ul>
+<h2>ポリシーの変更</h2>
+<p>本Appにプライバシーに影響する機能を追加する場合は、事前に本ポリシーを更新し、発効日を変更します。更新後のポリシーは本Appに組み込み、https://evanhou.github.io/Barista-Log/privacy/でも公開します。</p>
+<h2>お問い合わせ</h2>
+<p>ご質問がある場合は、本Appの「設定」にある「不具合の報告・ご意見の送信」、またはApp Storeの掲載ページにあるサポートリンクからお問い合わせください。</p>
+<p class="foot"><a href="../" data-carry="../">サポート</a></p>
+</section>
+<section data-lang="ko" lang="ko">
+<h1>개인정보 처리방침</h1>
+<p><strong>시행일: 2027년 1월 1일</strong></p>
+<p>Barista Log(이하 ‘이 앱’)는 개인정보를 소중히 여깁니다. 간단히 말해 <strong>이 앱은 이용자의 어떤 데이터도 수집하거나 전송하거나 공유하지 않습니다.</strong> 저희는 이용자가 직접 작성해 제출한 의견 양식만 받습니다(‘문제 신고 및 의견 보내기’ 참조).</p>
+<h2>데이터 수집 안 함</h2>
+<ul>
+<li>이 앱에는 계정이 없으므로 로그인할 필요가 없습니다.</li>
+<li>앱 자체는 인터넷에 연결되지 않으며 저희나 제3자에게 어떤 데이터도 보내지 않습니다.</li>
+<li>이 앱에는 광고가 없으며, 추적이나 분석 기능 또는 타사 소프트웨어 개발 키트(SDK)를 사용하지 않습니다.</li>
+<li>이 앱은 이용자의 위치, 카메라, 사진, 연락처, 마이크, 건강 데이터에 접근하지 않습니다.</li>
+<li>레시피 카드를 ‘사진’ 앱에 저장할 때는 해당 이미지만 추가하고 이용자의 다른 사진은 읽지 않습니다.</li>
+</ul>
+<h2>데이터는 이 기기에만 저장</h2>
+<p>이 앱에서 만든 레시피, 추출 기록, 평점, 테이스팅 노트, 설정은 이용자의 iPhone 또는 iPad에만 저장됩니다. 저희는 이 데이터를 보거나 얻거나 복원할 수 없습니다.</p>
+<ul>
+<li>iCloud나 컴퓨터로 기기를 백업하면 Apple의 백업 방식에 따라 이 데이터도 백업에 포함될 수 있습니다. 백업은 이용자의 Apple 계정 설정에 따라 Apple이 관리하며 저희는 백업에 접근할 수 없습니다.</li>
+<li>이 앱을 삭제하면 기기에 있는 이 데이터도 함께 삭제됩니다. 개별 레시피와 추출 기록은 언제든지 앱에서 삭제할 수 있습니다.</li>
+</ul>
+<h2>알림</h2>
+<p>알림을 허용하면 이 앱은 추출 중에 <strong>로컬 알림</strong>을 예약해 단계가 바뀔 때와 추출이 끝날 때 알려 드립니다. 알림은 이용자의 기기에서 생성되며 서버를 거치지 않습니다. 이 앱의 ‘설정’이나 시스템의 ‘설정’ 앱에서 언제든지 알림을 끌 수 있습니다.</p>
+<h2>아동</h2>
+<p>이 앱은 아동을 비롯해 누구의 데이터도 수집하지 않습니다.</p>
+<h2>외부 링크</h2>
+<p>‘개인정보 처리방침’ 하단의 웹 주소나 ‘문제 신고 및 의견 보내기’를 이용자가 직접 탭할 때만 해당 페이지가 시스템 브라우저에서 열립니다. 이 방침의 웹페이지와 지원 웹페이지는 GitHub에 게시되어 있으며, 이용자가 페이지를 열면 GitHub가 자체 개인정보 처리방침에 따라 IP 주소 등의 접속 데이터를 처리합니다.</p>
+<h2>문제 신고 및 의견 보내기</h2>
+<ul>
+<li>‘문제 신고 및 의견 보내기’를 탭하면 시스템 브라우저에서 Google 설문지가 열립니다. 설문지는 Google이 제공하며 Google은 자체 개인정보 처리방침에 따라 이용자의 접속 데이터를 처리합니다.</li>
+<li>문제를 확인할 수 있도록 설문지를 여는 웹 주소에는 앱 버전이 포함됩니다. 양식을 제출하기 전이라도 페이지가 열리는 즉시 Google에 앱 버전이 전달됩니다. 웹 주소에는 이용자의 레시피, 추출 기록 또는 이용자를 식별할 수 있는 데이터가 포함되지 않습니다.</li>
+<li>저희는 이용자가 양식을 제출한 뒤에만 작성한 내용을 받습니다. 이메일 주소 입력은 선택 사항입니다.</li>
+<li>저희는 제출 내용을 이용자에게 답변하고 이 앱을 개선하는 데에만 사용하며 제3자에게 제공하지 않습니다. 제출 내용은 최대 1년간 보관한 뒤 삭제합니다.</li>
+<li>더 일찍 삭제하려면 양식을 다시 제출해 삭제를 요청하고, 저희가 해당 응답을 찾을 수 있도록 처음 제출한 대략적인 시점과 당시 내용을 적어 주십시오.</li>
+</ul>
+<h2>방침 변경</h2>
+<p>이 앱에 개인정보 보호에 영향을 주는 기능을 추가하기 전에 이 방침을 업데이트하고 시행일을 변경합니다. 새 방침은 앱에 포함되며 https://evanhou.github.io/Barista-Log/privacy/에 게시됩니다.</p>
+<h2>문의</h2>
+<p>문의 사항이 있으면 앱의 ‘설정’에서 ‘문제 신고 및 의견 보내기’를 이용하거나 App Store의 앱 페이지에 있는 지원 링크를 통해 연락해 주십시오.</p>
+<p class="foot"><a href="../" data-carry="../">고객 지원</a></p>
+</section>
 </main>
 </div>
 <script>
 (function(){
-  var d=document,root=d.documentElement,titles={"zh": "Barista Log 隱私權政策", "en": "Barista Log Privacy Policy"},box=d.querySelector('.lang');
-  function fromHash(){var h=location.hash.slice(1);return h==='zh'||h==='en'?h:''}
+  var d=document,root=d.documentElement,titles={"zh": "Barista Log 隱私權政策", "en": "Barista Log Privacy Policy", "ja": "Barista Log プライバシーポリシー", "ko": "Barista Log 개인정보 처리방침"},codes={"zh": "zh-Hant", "en": "en", "ja": "ja", "ko": "ko"},box=d.querySelector('.lang');
+  function fromHash(){var h=location.hash.slice(1);return codes.hasOwnProperty(h)?h:''}
   function fromBrowser(){
     var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
-    for(var i=0;i<ls.length;i++){var l=String(ls[i]).toLowerCase();if(l.indexOf('zh')===0)return 'zh';if(l.indexOf('en')===0)return 'en'}
+    for(var i=0;i<ls.length;i++){var l=String(ls[i]).toLowerCase().split('-')[0];if(codes.hasOwnProperty(l))return l}
     return 'en';
   }
   function show(lang,chosen){
-    root.setAttribute('data-show',lang);root.lang=lang==='zh'?'zh-Hant':'en';d.title=titles[lang];
+    root.setAttribute('data-show',lang);root.lang=codes[lang];d.title=titles[lang];
     box.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-set')===lang))});
     if(chosen)d.querySelectorAll('a[data-carry]').forEach(function(a){a.setAttribute('href',a.getAttribute('data-carry')+'#'+lang)});
   }

@@ -13,14 +13,18 @@
 @media (prefers-color-scheme:dark){:root{--bg:#1B1411;--surface:#271D18;--sunken:#140E0C;--ink:#F4EBDC;--sec:#BBAA98;--ter:#A19080;--link:#E5A458;--line:#3A2D25;--focus:#5BAE9B;}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
-[lang=en]{line-height:1.6}
+[lang=en],[lang=ko]{line-height:1.6}
+section[lang=ja],.lang button[lang=ja]{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,"Segoe UI",Roboto,sans-serif}
+section[lang=ko],.lang button[lang=ko]{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif}
+section[lang=ja]{line-break:strict}
+section[lang=ko]{word-break:keep-all}
 .wrap{max-width:680px;margin:0 auto;padding:24px 20px 64px}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}
 .home{display:block;color:var(--ink);border-radius:8px}
 .lockup{display:block;height:40px;width:auto}
 .lang{display:flex;background:var(--sunken);border-radius:12px;padding:2px}
 .lang[hidden]{display:none}
-.lang button{min-width:72px;min-height:44px;border:0;border-radius:10px;background:none;color:var(--sec);font:inherit;font-size:15px;line-height:1.3;padding:0 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lang button{min-width:64px;min-height:44px;border:0;border-radius:10px;background:none;color:var(--sec);font:inherit;font-size:15px;line-height:1.3;padding:0 8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lang button[aria-pressed=true]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
 a{color:var(--link)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -31,7 +35,7 @@ ul{margin:0 0 14px;padding-left:24px}
 li{margin:0 0 6px}
 section+section{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
 html[data-show] section+section{margin-top:0;padding-top:0;border-top:0}
-html[data-show=zh] [data-lang=en],html[data-show=en] [data-lang=zh]{display:none}
+html[data-show=zh] [data-lang]:not([data-lang=zh]),html[data-show=en] [data-lang]:not([data-lang=en]),html[data-show=ja] [data-lang]:not([data-lang=ja]),html[data-show=ko] [data-lang]:not([data-lang=ko]){display:none}
 .rows{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .rows li{margin:0}
 .rows li+li{border-top:1px solid var(--line)}
@@ -83,7 +87,7 @@ html[data-show=zh] [data-lang=en],html[data-show=en] [data-lang=zh]{display:none
   <path fill="currentColor" fill-rule="nonzero" data-ch="o" d="M1281 190A50 50 0 0 1 1181 190A50 50 0 0 1 1281 190ZM1258 190A27 27 0 0 0 1204 190A27 27 0 0 0 1258 190ZM1258 190.01L1258 190A11.5 11.5 0 0 1 1281 190L1281 190.01A11.5 11.5 0 0 1 1258 190.01Z"/>
   <path fill="currentColor" fill-rule="nonzero" data-ch="g" d="M1396 190A50 50 0 0 1 1296 190A50 50 0 0 1 1396 190ZM1373 190A27 27 0 0 0 1319 190A27 27 0 0 0 1373 190ZM1396 151.5L1396 250.5A11.5 11.5 0 0 1 1373 250.5L1373 151.5A11.5 11.5 0 0 1 1396 151.5ZM1396 250.5A45.5 45.5 0 0 1 1350.5 296A11.5 11.5 0 0 1 1350.5 273A22.5 22.5 0 0 0 1373 250.5A11.5 11.5 0 0 1 1396 250.5ZM1350.5 296L1327.5 296A11.5 11.5 0 0 1 1327.5 273L1350.5 273A11.5 11.5 0 0 1 1350.5 296Z"/>
 </svg>
-<div class="lang" role="group" aria-label="語言 Language" hidden><button type="button" data-set="zh" lang="zh-Hant" aria-pressed="false">中文</button><button type="button" data-set="en" lang="en" aria-pressed="false">English</button></div>
+<div class="lang" role="group" aria-label="語言 Language" hidden><button type="button" data-set="zh" lang="zh-Hant" aria-pressed="false">中文</button><button type="button" data-set="en" lang="en" aria-pressed="false">English</button><button type="button" data-set="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-set="ko" lang="ko" aria-pressed="false">한국어</button></div>
 </header>
 <main>
 <section data-lang="zh" lang="zh-Hant">
@@ -102,19 +106,35 @@ html[data-show=zh] [data-lang=en],html[data-show=en] [data-lang=zh]{display:none
 <li><a href="privacy/" data-carry="privacy/"><span>Privacy Policy</span><svg class="go" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
 </ul>
 </section>
+<section data-lang="ja" lang="ja">
+<h1>サポート</h1>
+<ul class="rows">
+<li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdC2HFTvtcurpqR-Ts1pJrkXWE1PagrSVyDecpNXqk0eIEpbw/viewform" rel="noopener noreferrer"><span>不具合の報告・ご意見の送信</span><svg class="go" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+<li><a href="mailto:evan.hou.dev@gmail.com"><span><small>お問い合わせ先</small>evan.hou.dev@gmail.com</span><svg class="go" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+<li><a href="privacy/" data-carry="privacy/"><span>プライバシーポリシー</span><svg class="go" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+</ul>
+</section>
+<section data-lang="ko" lang="ko">
+<h1>고객 지원</h1>
+<ul class="rows">
+<li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdC2HFTvtcurpqR-Ts1pJrkXWE1PagrSVyDecpNXqk0eIEpbw/viewform" rel="noopener noreferrer"><span>문제 신고 및 의견 보내기</span><svg class="go" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+<li><a href="mailto:evan.hou.dev@gmail.com"><span><small>문의 이메일</small>evan.hou.dev@gmail.com</span><svg class="go" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+<li><a href="privacy/" data-carry="privacy/"><span>개인정보 처리방침</span><svg class="go" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+</ul>
+</section>
 </main>
 </div>
 <script>
 (function(){
-  var d=document,root=d.documentElement,titles={"zh": "Barista Log 支援", "en": "Barista Log Support"},box=d.querySelector('.lang');
-  function fromHash(){var h=location.hash.slice(1);return h==='zh'||h==='en'?h:''}
+  var d=document,root=d.documentElement,titles={"zh": "Barista Log 支援", "en": "Barista Log Support", "ja": "Barista Log サポート", "ko": "Barista Log 고객 지원"},codes={"zh": "zh-Hant", "en": "en", "ja": "ja", "ko": "ko"},box=d.querySelector('.lang');
+  function fromHash(){var h=location.hash.slice(1);return codes.hasOwnProperty(h)?h:''}
   function fromBrowser(){
     var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
-    for(var i=0;i<ls.length;i++){var l=String(ls[i]).toLowerCase();if(l.indexOf('zh')===0)return 'zh';if(l.indexOf('en')===0)return 'en'}
+    for(var i=0;i<ls.length;i++){var l=String(ls[i]).toLowerCase().split('-')[0];if(codes.hasOwnProperty(l))return l}
     return 'en';
   }
   function show(lang,chosen){
-    root.setAttribute('data-show',lang);root.lang=lang==='zh'?'zh-Hant':'en';d.title=titles[lang];
+    root.setAttribute('data-show',lang);root.lang=codes[lang];d.title=titles[lang];
     box.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-set')===lang))});
     if(chosen)d.querySelectorAll('a[data-carry]').forEach(function(a){a.setAttribute('href',a.getAttribute('data-carry')+'#'+lang)});
   }
